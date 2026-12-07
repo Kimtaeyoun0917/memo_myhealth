@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/memo_myhealth/',
     plugins: [
       react(),
       tailwindcss(),
