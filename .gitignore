@@ -6,3 +6,17 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# 빌드 산출물 (vite.config.ts 가 매 빌드마다 dist 를 docs/ 로도 복사함)
+docs/
+server.js
+
+# 로컬 건강 기록 DB (backend/health_parser.py 가 생성) — 개인 건강정보이므로 커밋 금지
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Firebase CLI
+.firebase/
+firebase-debug.log
