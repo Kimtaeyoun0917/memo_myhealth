@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private health preferences and profile metadata for a single authenticated user (no PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name shown inside the personal dashboard."
+        },
+        "targetWeightKg": {
+          "type": "number",
+          "description": "Optional target body weight in kilograms (20 to 300)."
+        },
+        "targetSleepHours": {
+          "type": "number",
+          "description": "Optional target sleep hours per night (1 to 24)."
+        },
+        "sampleSeeded": {
+          "type": "boolean",
+          "description": "Tracks whether the user opted in once to load sample records."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every profile modification."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "targetWeightKg",
+        "targetSleepHours",
+        "sampleSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HealthRecord": {
+      "title": "HealthRecord",
+      "description": "Single timestamped personal health entry parsed from voice, text, or manual form input.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "recordedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 30,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2})?(\\.[0-9]{1,3})?(Z|[+-][0-9]{2}:[0-9]{2})?)?$",
+          "description": "Measurement date and time string (YYYY-MM-DDTHH:mm)."
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$",
+          "description": "Derived YYYY-MM key for monthly trend grouping."
+        },
+        "categories": {
+          "type": "array",
+          "description": "Bounded list (1 to 8) of included health metric categories.",
+          "enum": [
+            "weight",
+            "blood_pressure",
+            "blood_sugar",
+            "heart_rate",
+            "sleep",
+            "exercise",
+            "medication",
+            "condition"
+          ]
+        },
+        "inputSource": {
+          "type": "string",
+          "enum": ["voice", "text", "manual"],
+          "description": "Capture source of the record."
+        },
+        "transcript": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Original spoken or typed sentence."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Body weight in kg (20 to 300) or null."
+        },
+        "systolic": {
+          "type": "number",
+          "description": "Systolic blood pressure in mmHg (50 to 260) or null."
+        },
+        "diastolic": {
+          "type": "number",
+          "description": "Diastolic blood pressure in mmHg (30 to 180) or null."
+        },
+        "bloodSugar": {
+          "type": "number",
+          "description": "Blood glucose in mg/dL (20 to 600) or null."
+        },
+        "bloodSugarContext": {
+          "type": "string",
+          "enum": ["fasting", "post_meal", "random"],
+          "description": "Blood sugar timing context or null."
+        },
+        "heartRate": {
+          "type": "number",
+          "description": "Heart rate in bpm (30 to 220) or null."
+        },
+        "sleepHours": {
+          "type": "number",
+          "description": "Sleep duration in hours (0 to 24) or null."
+        },
+        "exerciseType": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Name of exercise activity or null."
+        },
+        "exerciseMinutes": {
+          "type": "number",
+          "description": "Exercise duration in minutes (0 to 1440) or null."
+        },
+        "medicationTaken": {
+          "type": "boolean",
+          "description": "Whether medication was taken or null."
+        },
+        "medicationNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Medication details or null."
+        },
+        "conditionRating": {
+          "type": "string",
+          "enum": ["good", "normal", "tired", "bad"],
+          "description": "Daily condition level or null."
+        },
+        "conditionNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Condition or symptom memo or null."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on record creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on record creation and update."
+        }
+      },
+      "required": [
+        "userId",
+        "recordedAt",
+        "monthKey",
+        "categories",
+        "inputSource",
+        "transcript",
+        "weightKg",
+        "systolic",
+        "diastolic",
+        "bloodSugar",
+        "bloodSugarContext",
+        "heartRate",
+        "sleepHours",
+        "exerciseType",
+        "exerciseMinutes",
+        "medicationTaken",
+        "medicationNote",
+        "conditionRating",
+        "conditionNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user health preferences document owned strictly by {userId}."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/HealthRecord"
+      },
+      "description": "Personal timestamped health log entries scoped under the owner's user document."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "온기록 — 음성 자동 분류 건강관리",
+  "description": "중앙 마이크 버튼으로 체중, 혈압, 혈당, 수면, 운동, 복약 상태를 말하면 자동으로 분류 기록하고 Chart.js 월별 라인 차트와 원클릭 CSV/Excel 내보내기를 제공하는 클라우드 건강관리 웹앱입니다.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
