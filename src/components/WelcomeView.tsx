@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mic, TrendingUp, FileSpreadsheet, Cloud } from 'lucide-react';
+import wellnessMorningDesk from '../assets/images/wellness_morning_desk_1796551249104.jpg';
 
 interface WelcomeViewProps {
   onSignIn: () => Promise<void>;
@@ -91,7 +92,7 @@ export function WelcomeView({ onSignIn, signingIn, authError }: WelcomeViewProps
               <div className="h-full min-h-[320px] rounded-2xl overflow-hidden border border-[#EAE4DD] bg-[#F4EFEA]">
                 {!imgFailed ? (
                   <img
-                    src="/src/assets/images/wellness_morning_desk_1796551249104.jpg"
+                    src={wellnessMorningDesk}
                     alt="따뜻한 아침 햇살 아래 놓인 허브티와 건강 기록 노트"
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}

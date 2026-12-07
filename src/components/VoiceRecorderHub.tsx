@@ -8,6 +8,7 @@ import {
   type ParsedHealthResponse,
 } from '../types/health';
 import { deriveCategoriesFromDraft, getLocalNowIso } from '../services/healthService';
+import { parseKoreanHealthLocal } from '../utils/localKoreanParser';
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
@@ -127,16 +128,23 @@ export function VoiceRecorderHub({ onSaveRecord, saving }: VoiceRecorderHubProps
     }
     setAnalyzing(true);
     setParseError(null);
+    const nowIso = getLocalNowIso();
     try {
       const resp = await fetch('/api/parse-health', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: cleaned,
-          referenceNow: getLocalNowIso(),
+          referenceNow: nowIso,
           inputSource: source,
         }),
       });
+      if (resp.status === 404 || resp.status === 405) {
+        const localResult = parseKoreanHealthLocal(cleaned, nowIso, source);
+        setAiSummary(localResult.summary);
+        setReviewDraft(localResult.extracted);
+        return;
+      }
       const data = (await resp.json()) as ParsedHealthResponse & { error?: string };
       if (!resp.ok) {
         throw new Error(data.error || '건강 문장 분석에 실패했습니다.');
